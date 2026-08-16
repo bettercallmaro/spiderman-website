@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>By Maro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         PAGE 1 — FRONT PAGE + MUSIC
+         ===================================================== -->
+    <div class="section">
+        <div class="container">
+
+            <!-- LYRICS SCREEN -->
+            <div class="lyrics-screen">
+                <div class="lyrics-title" id="lyricsTitle">LYRICS</div>
+                <div class="lyrics-window">
+                    <div class="lyrics-track" id="lyricsTrack"></div>
+                </div>
+            </div>
+
+            <!-- MUSIC PLAYER -->
+            <div class="player">
+                <p id="text">Click Here To Listen</p>
+
+                <div class="controls">
+                    <img src="assets/prev.png" id="prev" alt="Previous">
+                    <img src="assets/play.png" id="icon" alt="Play">
+                    <img src="assets/next.png" id="next" alt="Next">
+                </div>
+
+                <input type="range" id="progress" value="0" min="0" max="100">
+            </div>
+
+            <div class="playlist"></div>
+            <audio id="song"></audio>
+
+        </div>
+    </div>
+
+    <!-- =====================================================
+         PAGE 2 — PLAYLIST
+         ===================================================== -->
+    <div class="section">
+        <img src="assets/playlist-page.png" class="full-image" alt="Playlist">
+    </div>
+
+    <!-- =====================================================
+         PAGE 3 — BIRTHDAY WHITEBOARD
+         ===================================================== -->
+    <div class="whiteboard-section">
+        <div class="whiteboard-container">
+            <img src="assets/birthday-page.png" class="whiteboard-image" alt="White Board">
+
+            <!-- DRAWING AREA -->
+            <canvas id="drawingCanvas"></canvas>
+
+            <!-- COLOR BUTTONS -->
+            <div class="color-picker">
+                <button type="button" id="redButton" class="color-button red" title="Red"></button>
+                <button type="button" id="blueButton" class="color-button blue" title="Blue"></button>
+                <button type="button" id="blackButton" class="color-button black active" title="Black"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         PAGE 4 — IMAGE 0
+         ===================================================== -->
+    <div class="section">
+        <img src="assets/image3.png" class="full-image" alt="">
+    </div>
+
+    <!-- =====================================================
+         PAGE 5 — IMAGE 1
+         ===================================================== -->
+    <div class="section">
+        <img src="assets/image4.png" class="full-image" alt="">
+    </div>
+
+    <!-- =====================================================
+         PAGE 6 — IMAGE 2
+         ===================================================== -->
+    <div class="section">
+        <img src="assets/image5.png" class="full-image" alt="">
+    </div>
+
+    <!-- =====================================================
+         PAGE 7 — IMAGE 3
+         ===================================================== -->
+    <div class="section">
+        <img src="assets/image6.png" class="full-image" alt="">
+    </div>
+
+    <!-- =====================================================
+         PAGE 8 — IMAGE 4
+         ===================================================== -->
+    <div class="section">
+        <img src="assets/image7.png" class="full-image" alt="">
+    </div>
+
+    <script>
+        /* =====================================================
+           LYRICS DATA
+           ===================================================== */
+        const lyrics = [
+            /* SONG 1 — LOSER */
+            [
+                "I had to tell ya, it's now or never",
+                "So much for closure, I lost composure",
+                "I get the message, I learned my lesson",
+                "Tried to correct it, I think I wrecked it",
+                "Man, it's a crisis, I'm never like this",
+                "That's how my life is, you couldn't write this (ah)",
+                "I'm a loser, babe (babe)",
+                "Do you wanna tear my heart out?",
+                "I'm a tragedy",
+                "Tryna figure this whole mess out",
+                "I'm out of favor, my worst behavior",
+                "I get the message, I learned my lesson",
+                "Desperate times call for desperate measures",
+                "I fell into ya, I fell into ya",
+                "Tried to correct it, well, shit, I wrecked it (ah)",
+                "I'm a loser, babe (yeah)",
+                "Do you wanna tear my heart out?",
+                "I'm a tragedy",
+                "Tryna figure my whole life out",
+                "I leave alone and",
+                "Dark streets, I roam in",
+                "Night air, I breathe in",
+                "The stars, I believe in",
+                "I don't know why I didn't fight it",
+                "I probably tried and magnified it",
+                "I cannot lie, I feel defeated",
+                "Take it as a sign, you're badly needed",
+                "You're badly needed",
+                "Badly wanted",
+                "Fuck"
+            ],
+
+            /* SONG 2 — OH YEAH? */
+            [
+                "Come on, come on, come on",
+                "Oh, oh",
+                "Come on, come on, come on",
+                "Oh, oh",
+                "Come on, come on, come on",
+                "Oh, oh, oh, oh, oh",
+                "Oh, oh, oh, oh, oh",
+                "Oh, oh, oh, oh, oh",
+                "Oh, oh, oh, oh",
+                "Life's a bitch",
+                "And then you live again",
+                "Tragedies and wins",
+                "Breakups with your friends",
+                "Memories of home",
+                "Feels like life is moving on",
+                "I don't wanna lose again",
+                "Please, I beg",
+                "Could my hope be of value?",
+                "Let me out tonight (out, out)",
+                "We're too young to die (out, out)",
+                "Come on, come on, come on (ooh, ooh, ooh, ooh, ooh, ooh, ooh)",
+                "Oh, oh",
+                "Come on, come on, come on (ooh, ooh, ooh, ooh, ooh, ooh, ooh)",
+                "Oh, oh",
+                "Ooh, oh, ooh"
+            ],
+
+            /* SONG 3 — EOO */
+            [
+                "Ella viene por ahí y nunca llega sola",
+                "Ella nunca llega sola",
+                "To' los bandi-di- se sueltan las pistola'",
+                "Esta noche lo que hay (dice)",
+                "Perreo, baby, sobeteo, baby",
+                "Tra-tra, baby, hasta abajo, baby",
+                "En la disco, baby, yo te cojo, baby",
+                "Tra-tra, baby, tra-tra, baby",
+                "Perreo, baby, sobeteo, baby",
+                "Tra-tra, baby, hasta abajo, baby",
+                "En la disco, baby, yo te cojo, baby (ey)",
+                "Tra-tra, baby, tra-tra, baby (ey)",
+                "Yo se la mamo y se pone contenta",
+                "Está wileá y ya cumplió los 30",
+                "Después de las doce no los cuenta",
+                "No la llame' en el jangueo si no quiere' que mienta",
+                "Tas escuchando el número uno en venta'",
+                "Por eso con nosotros nadie inventa",
+                "Me siento como un bichote en los noventa",
+                "Lo tengo parao, ven, pa que lo sienta'",
+                "Dale, mami, pégate, vírate",
+                "Si me miras mucho, sabes que voy a besarte",
+                "Dale, mami, pégate, vírate",
+                "Si te beso y me lo agarras, entonces vo'a llevarte",
+                "Mira, puñeta, no me quiten el pe-",
+                "Mami, yo sé que tú te vuelves loca",
+                "Cuando el perreo te azota",
+                "Pero obligao tú te acuerdas de mí",
+                "Si me ves por ahí",
+                "Mami, yo sé que tú te vuelves loca",
+                "Cuando el perreo te azota",
+                "Pero obligao tú te acuerdas de mí",
+                "De cuando te di",
+                "Perreo, baby, tra-tra, baby",
+                "En la disco, baby, vamo a darle, baby",
+                "Hasta abajo, baby, no te quites, baby",
+                "Bellaqueo, baby, tú y yo solos, baby",
+                "Perreo, baby, tra-tra, baby",
+                "En la disco, baby, te lo meto, baby",
+                "Aquí mismo, baby, delante de tu baby",
+                "Te compro la BM y también el AP",
+                "Ey, te doy deo bailando",
+                "Mami, toy testin', ey (dale)",
+                "Tráete a tu bestie",
+                "Que a las dos les bajamo el panty (tra)",
+                "Tiene a 20 en lista 'e waitin'",
+                "Te lo tiro en la espalda, body paintin'",
+                "Rompiendo la calle desde los twenty",
+                "Anda cazando, no está datin'",
+                "Rompe la calle",
+                "Siempre que sale",
+                "Mami, tú tas fit",
+                "Vo'a lamerte los abdominales",
+                "Rompe la calle",
+                "Siempre que sale",
+                "Me gustas porque tú y yo somo iguales",
+                "Siempre queremos perreo, -eo",
+                "Tú y yo estamo envuelto' en el bellaqueo",
+                "Cuando nos ponen perreo, -eo, ey",
+                "No me ronquen, cabrones, que acá no los veo",
+                "Tas escuchando música de Puerto Rico, cabrón",
+                "Nosotro nos criamo escuchando y cantando esto",
+                "En los caserío', in los barrio'",
+                "Desde los noventa hasta el 2000 por siempre",
+                "Y ando con el mejor de to' los tiempo', Tainy",
+                "Y yo no tengo que roncar, ustedes saben ya",
+                "Yeh-yeh-yeh-yeh, yeh-yeh-yeh-yeh",
+                "Bad Bunny, baby",
+                "Bad Bunny, baby, eh",
+                "Tainy, Tainy",
+                "Tainy, Tainy",
+                "Chequéate la historia"
+            ],
+
+            /* SONG 4 — FIRE FOR YOU */
+            [
+                "I was on fire for you",
+                "Where did you go?",
+                "I could've died for you",
+                "How could you not know?",
+                "I was alive with you",
+                "But you brought in the cold",
+                "Was I being lied to? Wish I never met you",
+                "Started to regret you",
+                "My heart just dropped",
+                "Thinkin' about you",
+                "The world just stops",
+                "When I'm without you",
+                "I was on fire for you",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "I was on fire for you",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "I was on fire for you",
+                "You breaking me down",
+                "Don't know what should I do",
+                "When you come around",
+                "I'm leaving without you, love",
+                "I have no choice",
+                "I know I'm being lied to, I just need some time to",
+                "Stop thinking about you",
+                "My heart just dropped",
+                "Thinkin' about you",
+                "The world just stops",
+                "When I'm without you",
+                "My heart just dropped",
+                "Thinkin' about you",
+                "The world just stops",
+                "When I'm without you",
+                "I was on fire for you",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "I was on fire for you",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "I was on fire for you",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "I was on fire for you",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "(Fire, on fire)",
+                "I was on fire for you"
+            ]
+        ];
+
+        /* =====================================================
+           MUSIC PLAYER SETUP
+           ===================================================== */
+        const song = document.getElementById("song");
+        const icon = document.getElementById("icon");
+        const text = document.getElementById("text");
+        const nextBtn = document.getElementById("next");
+        const prevBtn = document.getElementById("prev");
+        const progress = document.getElementById("progress");
+
+        const lyricsScreen = document.querySelector(".lyrics-screen");
+        const lyricsTrack = document.getElementById("lyricsTrack");
+
+        const songs = [
+            "assets/song1.mp3",
+            "assets/song2.mp3",
+            "assets/song3.mp3",
+            "assets/song4.mp3"
+        ];
+
+        let currentSong = 0;
+        let animationFrameId = null;
+
+        function loadLyrics(songIndex) {
+            lyricsTrack.innerHTML = "";
+            const lines = lyrics[songIndex] || [];
+
+            lines.forEach(function (line) {
+                const p = document.createElement("p");
+                p.className = "lyric-line";
+                p.textContent = line;
+                lyricsTrack.appendChild(p);
+            });
+
+            lyricsTrack.style.transform = "translateY(0px)";
+        }
+
+        function showLyrics() {
+            lyricsScreen.classList.add("lyrics-visible");
+        }
+
+        function hideLyrics() {
+            lyricsScreen.classList.remove("lyrics-visible");
+        }
+
+        function playCurrentSong() {
+            if (!song.src || !song.src.endsWith(songs[currentSong])) {
+                song.src = songs[currentSong];
+                song.load();
+            }
+
+            song.play()
+                .then(function () {
+                    icon.src = "assets/pause.png";
+                    text.innerHTML = "Click Here To Pause";
+                    loadLyrics(currentSong);
+                    showLyrics();
+                    startSmoothLyricsScroll();
+                })
+                .catch(function (error) {
+                    console.log("Audio play error:", error);
+                });
+        }
+
+        /* 60 FPS SMOOTH SCROLLING LOOP */
+        function startSmoothLyricsScroll() {
+            stopSmoothLyricsScroll();
+
+            function render() {
+                if (!song.paused && song.duration) {
+                    const lines = lyrics[currentSong];
+                    if (lines && lines.length > 0) {
+                        const progressAmount = song.currentTime / song.duration;
+                        const trackHeight = lyricsTrack.scrollHeight;
+                        const windowHeight = document.querySelector(".lyrics-window").clientHeight;
+
+                        const maximumMovement = Math.max(0, trackHeight - windowHeight);
+                        
+                        /* Removed multiplier so it moves perfectly in sync with song length */
+                        const movement = progressAmount * maximumMovement;
+
+                        lyricsTrack.style.transform = "translateY(-" + movement + "px)";
+                    }
+                }
+                animationFrameId = requestAnimationFrame(render);
+            }
+
+            animationFrameId = requestAnimationFrame(render);
+        }
+
+        function stopSmoothLyricsScroll() {
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+            }
+        }
+
+        /* CONTROLS & EVENTS */
+        icon.onclick = function () {
+            if (song.paused) {
+                playCurrentSong();
+            } else {
+                song.pause();
+            }
+        };
+
+        song.addEventListener("play", function () {
+            icon.src = "assets/pause.png";
+            text.innerHTML = "Click Here To Pause";
+            showLyrics();
+            startSmoothLyricsScroll();
+        });
+
+        song.addEventListener("pause", function () {
+            stopSmoothLyricsScroll();
+            if (!song.ended) {
+                icon.src = "assets/play.png";
+                text.innerHTML = "Click Here To Listen";
+                hideLyrics();
+            }
+        });
+
+        nextBtn.onclick = function () {
+            currentSong = (currentSong + 1) % songs.length;
+            song.currentTime = 0;
+            playCurrentSong();
+        };
+
+        prevBtn.onclick = function () {
+            currentSong = (currentSong - 1 + songs.length) % songs.length;
+            song.currentTime = 0;
+            playCurrentSong();
+        };
+
+        song.addEventListener("ended", function () {
+            stopSmoothLyricsScroll();
+            currentSong++;
+            if (currentSong >= songs.length) {
+                currentSong = 0;
+                icon.src = "assets/play.png";
+                text.innerHTML = "Click Here To Listen";
+                hideLyrics();
+                loadLyrics(currentSong);
+                return;
+            }
+            playCurrentSong();
+        });
+
+        song.addEventListener("timeupdate", function () {
+            if (song.duration && !isNaN(song.duration)) {
+                progress.value = (song.currentTime / song.duration) * 100;
+            }
+        });
+
+        progress.addEventListener("input", function () {
+            if (song.duration && !isNaN(song.duration)) {
+                song.currentTime = (progress.value / 100) * song.duration;
+            }
+        });
+
+        loadLyrics(0);
+        hideLyrics();
+
+        /* =====================================================
+           WHITEBOARD DRAWING
+           ===================================================== */
+        const canvas = document.getElementById("drawingCanvas");
+        const ctx = canvas.getContext("2d");
+
+        let drawing = false;
+        let currentColor = "black";
+
+        function setupCanvas() {
+            if (!canvas) return;
+            const rectangle = canvas.getBoundingClientRect();
+            const ratio = window.devicePixelRatio || 1;
+
+            canvas.width = Math.round(rectangle.width * ratio);
+            canvas.height = Math.round(rectangle.height * ratio);
+
+            ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+        }
+
+        setupCanvas();
+        window.addEventListener("resize", setupCanvas);
+
+        function getPosition(event) {
+            const rectangle = canvas.getBoundingClientRect();
+            return {
+                x: event.clientX - rectangle.left,
+                y: event.clientY - rectangle.top
+            };
+        }
+
+        canvas.addEventListener("pointerdown", function (event) {
+            event.preventDefault();
+            drawing = true;
+            const position = getPosition(event);
+            ctx.beginPath();
+            ctx.moveTo(position.x, position.y);
+        });
+
+        canvas.addEventListener("pointermove", function (event) {
+            if (!drawing) return;
+            event.preventDefault();
+
+            const position = getPosition(event);
+            ctx.strokeStyle = currentColor;
+            ctx.lineWidth = 5;
+
+            ctx.lineTo(position.x, position.y);
+            ctx.stroke();
+        });
+
+        canvas.addEventListener("pointerup", function () {
+            drawing = false;
+            ctx.closePath();
+        });
+
+        canvas.addEventListener("pointercancel", function () {
+            drawing = false;
+            ctx.closePath();
+        });
+
+        /* COLOR SELECTION */
+        const redButton = document.getElementById("redButton");
+        const blueButton = document.getElementById("blueButton");
+        const blackButton = document.getElementById("blackButton");
+
+        function chooseColor(color, button) {
+            currentColor = color;
+            document.querySelectorAll(".color-button").forEach(function (item) {
+                item.classList.remove("active");
+            });
+            button.classList.add("active");
+        }
+
+        if (redButton) {
+            redButton.onclick = function () { chooseColor("red", redButton); };
+        }
+        if (blueButton) {
+            blueButton.onclick = function () { chooseColor("blue", blueButton); };
+        }
+        if (blackButton) {
+            blackButton.onclick = function () { chooseColor("black", blackButton); };
+        }
+    </script>
+
+</body>
+
+</html>

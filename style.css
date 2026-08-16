@@ -1,0 +1,489 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: black;
+}
+
+
+/* =====================================================
+   NORMAL PAGES
+   ===================================================== */
+
+.section {
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: black;
+
+    overflow: hidden;
+}
+
+.full-image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* =====================================================
+   FRONT PAGE / MUSIC PLAYER
+   ===================================================== */
+
+.container {
+    height: 100vh;
+    width: 100%;
+
+    background-image: url("assets/image0.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: #000;
+
+    position: relative;
+}
+
+.player {
+    position: absolute;
+
+    right: 350px;
+    bottom: 390px;
+
+    text-align: center;
+    color: black;
+}
+
+.player img {
+    width: 60px;
+    cursor: pointer;
+}
+
+#prev {
+    width: 40px;
+    cursor: pointer;
+    margin-top: 7px;
+}
+
+#next {
+    width: 40px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+#text {
+    font-weight: bold;
+    font-size: 20px;
+    color: white;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    padding: 5px 10px;
+    border-radius: 8px;
+
+    margin-bottom: 10px;
+}
+
+#progress {
+    width: 200px;
+    margin-top: 15px;
+    cursor: pointer;
+}
+
+.playlist {
+    position: absolute;
+    left: 50px;
+    top: 50px;
+    color: white;
+}
+
+.playlist p {
+    cursor: pointer;
+    margin: 30px 0;
+}
+
+
+/* =====================================================
+   PAGE 1 — LYRICS SCREEN
+   ===================================================== */
+
+.lyrics-screen {
+    position: absolute;
+
+    /*
+       Position of the lyrics screen
+       on the FRONT PAGE.
+    */
+
+    left: 11%;
+    top: 29%;
+
+    width: 280px;
+    height: 300px;
+
+    background: rgba(255, 255, 255, 0.94);
+
+    border: 3px solid rgba(0, 0, 0, 0.8);
+
+    border-radius: 4px;
+
+    overflow: hidden;
+
+    z-index: 20;
+
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.15),
+        inset 0 0 15px rgba(0, 0, 0, 0.08);
+}
+
+
+/*
+   Small title at the top of the screen.
+*/
+
+.lyrics-title {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(245, 245, 245, 0.96);
+
+    border-bottom: 2px solid rgba(0, 0, 0, 0.25);
+
+    font-size: 15px;
+    font-weight: bold;
+
+    color: #111;
+
+    z-index: 5;
+}
+
+
+/*
+   This is the area where the lyrics
+   actually move.
+
+   overflow is controlled by
+   .lyrics-screen above.
+*/
+
+.lyrics-window {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    top: 42px;
+    bottom: 0;
+
+    overflow: hidden;
+}
+
+
+/*
+   This element moves upward with
+   the song.
+*/
+
+.lyrics-track {
+    position: absolute;
+
+    width: 100%;
+
+    left: 0;
+    top: 0;
+
+    padding: 115px 22px 150px 22px;
+
+    text-align: center;
+
+    transform: translateY(0);
+
+    will-change: transform;
+}
+
+
+/*
+   Individual lyric lines.
+*/
+
+.lyric-line {
+    font-size: 17px;
+
+    line-height: 1.65;
+
+    font-weight: 600;
+
+    color: #111;
+
+    margin: 0;
+
+    padding: 2px 0;
+}
+
+
+/*
+   Empty state before music starts.
+*/
+
+.lyrics-empty {
+    position: absolute;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    font-size: 15px;
+
+    color: #555;
+}
+
+
+/* =====================================================
+   PAGE 3 — BIRTHDAY / WHITEBOARD
+   ===================================================== */
+
+.whiteboard-section {
+    width: 100%;
+
+    min-height: 100vh;
+
+    background: black;
+
+    position: relative;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    overflow: hidden;
+}
+
+
+.whiteboard-container {
+    position: relative;
+
+    width: 100%;
+
+    line-height: 0;
+}
+
+
+.whiteboard-image {
+    display: block;
+
+    width: 100%;
+    height: 100vh;
+
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   DRAWING CANVAS
+   ===================================================== */
+
+#drawingCanvas {
+    position: absolute;
+
+    left: 8.6%;
+    top: 28%;
+
+    width: 44.3%;
+    height: 44.2%;
+
+    z-index: 10;
+
+    background: transparent;
+
+    cursor: crosshair;
+
+    touch-action: none;
+}
+
+
+/* =====================================================
+   COLOR BUTTONS
+   ===================================================== */
+
+.color-picker {
+    position: absolute;
+
+    left: 8.6%;
+
+    top: 85%;
+
+    width: 44.3%;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 28px;
+
+    z-index: 50;
+}
+
+
+/* =====================================================
+   COLOR CIRCLES
+   ===================================================== */
+
+.color-button {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 50%;
+
+    padding: 0;
+
+    cursor: pointer;
+
+    outline: none;
+
+    transition: transform 0.15s ease;
+}
+
+
+/* RED */
+
+.color-button.red {
+    background: #ff0000;
+
+    border: 4px solid #990000;
+}
+
+
+/* BLUE */
+
+.color-button.blue {
+    background: #0000ff;
+
+    border: 4px solid #000099;
+}
+
+
+/* BLACK */
+
+.color-button.black {
+    background: #000000;
+
+    border: 4px solid #444444;
+}
+
+
+/* SELECTED COLOR */
+
+.color-button.active {
+    transform: scale(1.12);
+
+    box-shadow:
+        0 0 0 3px white,
+        0 0 0 6px black;
+}
+
+
+/* HOVER */
+
+.color-button:hover {
+    transform: scale(1.08);
+}
+
+
+/* =====================================================
+   SMALLER SCREENS
+   ===================================================== */
+
+@media (max-width: 700px) {
+
+    .player {
+        right: 8%;
+        bottom: 25%;
+    }
+
+    .lyrics-screen {
+        left: 5%;
+
+        top: 25%;
+
+        width: 230px;
+        height: 260px;
+    }
+
+    .lyric-line {
+        font-size: 14px;
+    }
+
+    .color-picker {
+        gap: 15px;
+    }
+
+    .color-button {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* =====================================================
+   PAGE 1 — LYRICS TRACK (UPDATED FOR SMOOTHNESS & SPEED)
+   ===================================================== */
+
+.lyrics-track {
+    position: absolute;
+
+    width: 100%;
+
+    left: 0;
+    top: 0;
+
+    /* 250px top padding pushes the first line down so it starts at the bottom */
+    padding: 250px 22px 150px 22px;
+
+    text-align: center;
+
+    transform: translateY(0);
+
+    will-change: transform;
+
+    transition: transform 0.1s linear;
+}
